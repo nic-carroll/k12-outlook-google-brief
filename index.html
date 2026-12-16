@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K12 Leadership Brief: Securing Outlook Without Disconnecting Google Workspace</title>
+  <meta name="description" content="Fact checked K12 cybersecurity and compliance brief validating Google Workspace for Education Fundamentals, Microsoft 365 legal parity, external phishing architecture, CISA and NIST guidance, and Exchange Online RegEx hardening." />
+  <style>
+    :root {
+      --navy: #0c1a2e;
+      --navy-2: #13263f;
+      --navy-3: #1c3354;
+      --amber: #f2b43c;
+      --amber-ink: #8a5d00;
+      --sky: #8fb8de;
+      --sky-soft: #e4eef8;
+      --link: #1f5f9e;
+      --paper: #f3f5f8;
+      --surface: #ffffff;
+      --ink: #0f1c2e;
+      --ink-soft: #4d5b6e;
+      --line: #d9e0e9;
+      --red: #c8102e;
+      --red-bg: #fff5f5;
+      --red-border: #fecaca;
+      --red-ink: #7f1d1d;
+      --green: #166534;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --green-ink: #14532d;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: -0.015em;
+    }
+    p { margin: 0; }
+    a { color: var(--link); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 0;
+    }
+    .brand-block { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--navy); color: var(--amber);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; flex-shrink: 0;
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--amber-ink);
+    }
+    .site-title { font-size: 18px; font-weight: 700; color: var(--navy); line-height: 1.25; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; text-decoration: none;
+      font-size: 12px; font-weight: 700;
+      background: var(--amber); color: var(--navy);
+      border: 1px solid var(--amber);
+    }
+    .btn-primary:hover { filter: brightness(0.95); }
+
+    /* Main */
+    main { padding: 24px 0 40px; display: flex; flex-direction: column; gap: 24px; }
+
+    /* Hero */
+    .hero {
+      background: var(--navy); color: #ffffff;
+      border-radius: 18px; padding: 24px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .hero-eyebrow { color: var(--amber); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; }
+    .hero h2 { font-size: clamp(22px, 3vw, 28px); line-height: 1.2; margin-top: 6px; }
+    .hero-copy { color: #cbdcf0; font-size: 14px; max-width: 860px; margin-top: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .kpi-card {
+      background: var(--navy-2); border-radius: 12px; padding: 16px;
+      border-top: 4px solid var(--amber);
+    }
+    .kpi-card.green { border-top-color: #4ade80; }
+    .kpi-card.red { border-top-color: #ff6b6b; }
+    .kpi-card.sky { border-top-color: var(--sky); }
+    .kpi-num { font-size: 28px; font-weight: 800; line-height: 1.1; }
+    .kpi-title { font-size: 13px; font-weight: 700; color: #ffffff; margin-top: 6px; }
+    .kpi-desc { font-size: 12px; color: #cbdcf0; margin-top: 4px; }
+
+    /* Tabs Shell */
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    [role="tablist"] {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--line);
+      padding: 0 16px;
+      gap: 4px;
+      background: var(--surface);
+    }
+    [role="tablist"]::-webkit-scrollbar { display: none; }
+    [role="tab"] {
+      position: relative; flex: none; scroll-snap-align: start;
+      white-space: nowrap; background: transparent; border: 0;
+      padding: 14px 16px; font-size: 13.5px; font-weight: 700;
+      color: var(--ink-soft); cursor: pointer;
+    }
+    [role="tab"][aria-selected="true"] { color: var(--navy); }
+    [role="tab"][aria-selected="true"]::after {
+      content: ""; position: absolute; inset: auto 0 0 0;
+      border-block-end: 3px solid var(--navy);
+    }
+    .panel-grid { display: grid; }
+    .panel-grid > [role="tabpanel"] { grid-area: 1 / 1; }
+    .panel-inner { padding: 22px; display: flex; flex-direction: column; gap: 20px; }
+
+    /* Diagrams & Grids */
+    .svg-wrap {
+      background: var(--navy); border-radius: 14px; padding: 14px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .svg-wrap svg { width: 100%; min-width: 760px; height: auto; display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+
+    .box {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .sub-box {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 10px; padding: 14px;
+    }
+
+    /* Filter Chips */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+      cursor: pointer;
+    }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--navy); color: var(--amber); border-color: var(--navy);
+    }
+
+    /* Myth / Fact */
+    .myth-pill {
+      background: var(--red-bg); border: 1px solid var(--red-border); color: var(--red-ink);
+      border-radius: 10px; padding: 12px; font-size: 12.5px;
+    }
+    .fact-pill {
+      background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green-ink);
+      border-radius: 10px; padding: 12px; font-size: 12.5px;
+    }
+    .badge {
+      display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 2px 7px; border-radius: 6px; margin-bottom: 6px; color: #fff;
+    }
+    .badge.red { background: var(--red); }
+    .badge.green { background: var(--green); }
+    .links-row {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 700;
+    }
+
+    /* Annotated Callout Steps */
+    .callout-box {
+      outline: 2px solid var(--red); outline-offset: 2px;
+      border-radius: 8px; background: var(--red-bg); padding: 12px;
+      display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: var(--ink);
+    }
+    .callout-step { display: flex; align-items: center; gap: 8px; }
+    .callout-num {
+      width: 22px; height: 22px; border-radius: 999px;
+      background: var(--red); color: #fff; font-weight: 800; font-size: 11px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* Dark Federal Banner */
+    .dark-panel {
+      background: var(--navy); color: #ffffff;
+      border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .dark-card {
+      background: var(--navy-2); border-radius: 10px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px; font-size: 12.5px;
+    }
+
+    /* Code & Copy */
+    pre {
+      margin: 0; padding: 12px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px; overflow-x: auto; line-height: 1.5;
+    }
+    .copy-btn, .copy-url {
+      padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      cursor: pointer; flex-shrink: 0;
+    }
+    .copy-btn:hover, .copy-url:hover { background: var(--sky-soft); }
+    .source-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--paper); font-size: 12px;
+    }
+    .source-meta { min-width: 0; }
+    .source-cat { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+    .source-link { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 18px 0 28px;
+      font-size: 12px; color: var(--ink-soft);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">K12</div>
+        <div>
+          <p class="eyebrow">Standalone Cybersecurity &amp; Compliance Brief</p>
+          <h1 class="site-title">Securing Outlook Without Disconnecting Google Workspace</h1>
+        </div>
+      </div>
+      <a class="btn-primary" href="https://docs.google.com/presentation/d/151cXzRe5VGL-7pMvr_aotu0Gg9M2653SqlTdZCiMYPM/edit" target="_blank" rel="noopener noreferrer">
+        Open 14 Slide Deck &rarr;
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <p class="hero-eyebrow">Verified Against Official Google, Microsoft, CISA, NIST &amp; National Education Data</p>
+        <h2>Reduce the Attack Surface Without Interrupting Learning or Business Continuity</h2>
+        <p class="hero-copy">
+          Disconnecting Google Workspace for Education Fundamentals stops <strong>zero</strong> external phishing links in Outlook while disrupting classrooms. Free Education Fundamentals carries the exact same legal privacy baseline, FERPA and COPPA commitments, ISO 27001/27017/27018/27701, and SOC 2/3 audits as paid tiers. Real defense locks down Exchange Online, Microsoft Defender, and browser protections while investing in staff cyber awareness.
+        </p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <p class="kpi-num" style="color:#f2b43c;">41%</p>
+          <p class="kpi-title">U.S. K12 Districts Use BOTH</p>
+          <p class="kpi-desc">Run Google Workspace and Microsoft 365 together (EdWeek / ManagedMethods).</p>
+        </div>
+        <div class="kpi-card green">
+          <p class="kpi-num" style="color:#4ade80;">100%</p>
+          <p class="kpi-title">Certified Free Fundamentals</p>
+          <p class="kpi-desc">Same FERPA, COPPA, click through CDPA, ISO 27001/17/18/701 &amp; SOC 2/3 baseline.</p>
+        </div>
+        <div class="kpi-card red">
+          <p class="kpi-num" style="color:#ff6b6b;">0%</p>
+          <p class="kpi-title">External Phishing Stopped</p>
+          <p class="kpi-desc">Disconnecting your Google tenant cannot stop external Gmail links hitting Outlook.</p>
+        </div>
+        <div class="kpi-card sky">
+          <p class="kpi-num" style="color:#8fb8de;">45% / 44%</p>
+          <p class="kpi-title">Near 50/50 Business Split</p>
+          <p class="kpi-desc">Business email domains: 45.39% Microsoft 365 vs. 43.59% Google Workspace (Oct 2026).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABS -->
+    <section class="hub-card">
+      <div role="tablist" aria-label="Briefing sections">
+        <button type="button" role="tab" id="t-visual" aria-selected="true" tabindex="0">1. The 10 Second Picture</button>
+        <button type="button" role="tab" id="t-myths" aria-selected="false" tabindex="-1">2. Fact vs. Myth (8)</button>
+        <button type="button" role="tab" id="t-clicks" aria-selected="false" tabindex="-1">3. Free vs. Paid &amp; Where to Click</button>
+        <button type="button" role="tab" id="t-cia" aria-selected="false" tabindex="-1">4. CIA Triad, CISA &amp; NIST</button>
+        <button type="button" role="tab" id="t-playbook" aria-selected="false" tabindex="-1">5. Outlook RegEx &amp; All 26 Sources</button>
+      </div>
+
+      <div class="panel-grid">
+        <!-- TAB 1 -->
+        <div role="tabpanel" id="p-visual" aria-labelledby="t-visual" tabindex="0">
+          <div class="panel-inner">
+            <div>
+              <h3 style="font-size:18px;">Visual Architecture: Disconnecting Google vs. Hardening Outlook</h3>
+              <p style="font-size:13.5px;color:var(--ink-soft);margin-top:4px;">Follow the arrows left to right to see why disconnecting Google fails and where real defense belongs.</p>
+            </div>
+
+            <div class="svg-wrap">
+              <svg viewBox="0 0 980 390" role="img" aria-label="Comparison showing disconnecting district Google stops 0 percent of external Outlook phishing while hardening Exchange Online and Defender protects without breaking forms">
+                <defs>
+                  <marker id="ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ff6b6b" /></marker>
+                  <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80" /></marker>
+                </defs>
+                <!-- RED LANE -->
+                <rect x="14" y="14" width="952" height="172" rx="14" fill="#13263f" stroke="#c8102e" stroke-width="2" />
+                <rect x="28" y="26" width="295" height="24" rx="12" fill="#c8102e" />
+                <text x="175" y="42" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="system-ui, sans-serif">WRONG PATH: DISCONNECT GOOGLE</text>
+                <rect x="28" y="64" width="198" height="106" rx="10" fill="#1c3354" stroke="#ff6b6b" stroke-width="1.5" />
+                <text x="42" y="86" fill="#ff6b6b" font-size="11" font-weight="800" font-family="system-ui, sans-serif">1. EXTERNAL ATTACKER</text>
+                <text x="42" y="106" fill="#ffffff" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Personal Gmail Account</text>
+                <text x="42" y="126" fill="#cbdcf0" font-size="11.5" font-family="system-ui, sans-serif">Hosts fake Google Form</text>
+                <text x="42" y="142" fill="#cbdcf0" font-size="11.5" font-family="system-ui, sans-serif">outside your district tenant.</text>
+                <line x1="228" y1="117" x2="262" y2="117" stroke="#ff6b6b" stroke-width="2.5" marker-end="url(#ar-r)" />
+                <rect x="268" y="64" width="206" height="106" rx="10" fill="#1c3354" stroke="#ff6b6b" stroke-width="1.5" />
+                <text x="282" y="86" fill="#ff6b6b" font-size="11" font-weight="800" font-family="system-ui, sans-serif">2. EMAIL LANDS IN OUTLOOK</text>
+                <text x="282" y="106" fill="#ffffff" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Exchange Online Inbox</text>
+                <text x="282" y="126" fill="#cbdcf0" font-size="11.5" font-family="system-ui, sans-serif">District Google tenant is</text>
+                <text x="282" y="142" fill="#cbdcf0" font-size="11.5" font-family="system-ui, sans-serif">never involved in mail flow.</text>
+                <line x1="476" y1="117" x2="510" y2="117" stroke="#ff6b6b" stroke-width="2.5" marker-end="url(#ar-r)" />
+                <rect x="516" y="64" width="200" height="106" rx="10" fill="#1c3354" stroke="#ff6b6b" stroke-width="1.5" />
+                <text x="530" y="86" fill="#ff6b6b" font-size="11" font-weight="800" font-family="system-ui, sans-serif">3. GOOGLE REMOVED</text>
+                <text x="530" y="106" fill="#ffffff" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Breaks Availability Only</text>
+                <text x="530" y="126" fill="#cbdcf0" font-size="11.5" font-family="system-ui, sans-serif">Staff can still click external</text>
+                <text x="530" y="142" fill="#cbdcf0" font-size="11.5" font-family="system-ui, sans-serif">links. Classrooms disrupted.</text>
+                <line x1="718" y1="117" x2="752" y2="117" stroke="#ff6b6b" stroke-width="2.5" marker-end="url(#ar-r)" />
+                <rect x="758" y="64" width="194" height="106" rx="10" fill="#450a0a" stroke="#ff6b6b" stroke-width="2" />
+                <text x="855" y="98" text-anchor="middle" fill="#fecaca" font-size="22" font-weight="900" font-family="system-ui, sans-serif">0% STOPPED</text>
+                <text x="855" y="122" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="system-ui, sans-serif">Attack Surface Unchanged</text>
+                <text x="855" y="142" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-family="system-ui, sans-serif">Learning Continuity Broken</text>
+
+                <!-- GREEN LANE -->
+                <rect x="14" y="204" width="952" height="172" rx="14" fill="#13263f" stroke="#22c55e" stroke-width="2" />
+                <rect x="28" y="216" width="380" height="24" rx="12" fill="#166534" />
+                <text x="218" y="232" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="system-ui, sans-serif">RIGHT PATH: KEEP GOOGLE + HARDEN OUTLOOK</text>
+                <rect x="28" y="254" width="198" height="106" rx="10" fill="#1c3354" stroke="#4ade80" stroke-width="1.5" />
+                <text x="42" y="276" fill="#4ade80" font-size="11" font-weight="800" font-family="system-ui, sans-serif">1. KEEP FUNDAMENTALS</text>
+                <text x="42" y="296" fill="#ffffff" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Verified Compliant Suite</text>
+                <text x="42" y="316" fill="#cbdcf0" font-size="11.5" font-family="system-ui, sans-serif">Click through CDPA, ISO,</text>
+                <text x="42" y="332" fill="#cbdcf0" font-size="11.5" font-family="system-ui, sans-serif">SOC 2/3 &amp; Drive audit logs.</text>
+                <line x1="228" y1="307" x2="262" y2="307" stroke="#4ade80" stroke-width="2.5" marker-end="url(#ar-g)" />
+                <rect x="268" y="254" width="206" height="106" rx="10" fill="#1c3354" stroke="#4ade80" stroke-width="1.5" />
+                <text x="282" y="276" fill="#4ade80" font-size="11" font-weight="800" font-family="system-ui, sans-serif">2. EXCHANGE REGEX RULES</text>
+                <text x="282" y="296" fill="#ffffff" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Precision Mail Filtering</text>
+                <text x="282" y="316" fill="#cbdcf0" font-size="11.5" font-family="system-ui, sans-serif">Quarantine external form</text>
+                <text x="282" y="332" fill="#cbdcf0" font-size="11.5" font-family="system-ui, sans-serif">credential lures + banners.</text>
+                <line x1="476" y1="307" x2="510" y2="307" stroke="#4ade80" stroke-width="2.5" marker-end="url(#ar-g)" />
+                <rect x="516" y="254" width="200" height="106" rx="10" fill="#1c3354" stroke="#4ade80" stroke-width="1.5" />
+                <text x="530" y="276" fill="#4ade80" font-size="11" font-weight="800" font-family="system-ui, sans-serif">3. DEFENDER + AWARENESS</text>
+                <text x="530" y="296" fill="#ffffff" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Layered Active Defense</text>
+                <text x="530" y="316" fill="#cbdcf0" font-size="11.5" font-family="system-ui, sans-serif">DMARC, Safe Links, ZAP,</text>
+                <text x="530" y="332" fill="#cbdcf0" font-size="11.5" font-family="system-ui, sans-serif">CISA/NIST staff training.</text>
+                <line x1="718" y1="307" x2="752" y2="307" stroke="#4ade80" stroke-width="2.5" marker-end="url(#ar-g)" />
+                <rect x="758" y="254" width="194" height="106" rx="10" fill="#052e16" stroke="#4ade80" stroke-width="2" />
+                <text x="855" y="288" text-anchor="middle" fill="#86efac" font-size="20" font-weight="900" font-family="system-ui, sans-serif">PROTECTED</text>
+                <text x="855" y="312" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="system-ui, sans-serif">Attack Surface Reduced</text>
+                <text x="855" y="332" text-anchor="middle" fill="#bbf7d0" font-size="11.5" font-family="system-ui, sans-serif">Continuity Preserved</text>
+              </svg>
+            </div>
+
+            <div class="box">
+              <p class="eyebrow">National Education &amp; Workforce Benchmarks (Verified Sources)</p>
+              <div class="grid-3">
+                <div class="sub-box">
+                  <p style="font-weight:700;font-size:13.5px;">41% Dual Platform K12 Districts</p>
+                  <p style="font-size:12px;color:var(--ink-soft);margin-top:4px;">41% of U.S. K12 districts run both Google Workspace and Microsoft 365 together; over 90% operate in the cloud (<a href="https://get.managedmethods.com/k12-cloud-security-report-2021-22" target="_blank" rel="noopener noreferrer">EdWeek / ManagedMethods</a>).</p>
+                </div>
+                <div class="sub-box">
+                  <p style="font-weight:700;font-size:13.5px;">170M+ Google &amp; 250M+ Microsoft Edu</p>
+                  <p style="font-size:12px;color:var(--ink-soft);margin-top:4px;">170M+ students and educators use Google Workspace for Education globally alongside 250M+ Microsoft 365 Education users and 7 of 8 Ivy League campuses (<a href="https://blog.google/products-and-platforms/products/education/google-workspace-for-education/" target="_blank" rel="noopener noreferrer">Google</a>).</p>
+                </div>
+                <div class="sub-box">
+                  <p style="font-weight:700;font-size:13.5px;">Small Business vs. Fortune 500</p>
+                  <p style="font-size:12px;color:var(--ink-soft);margin-top:4px;">Business email domains sit at 45.39% Microsoft 365 vs. 43.59% Google Workspace (Oct 2026); 75% of Fortune 500 use M365 and 42% use Google (<a href="https://www.suitebriar.com/blog/google-workspace-vs-microsoft-365-market-share" target="_blank" rel="noopener noreferrer">Suitebriar / Enlyft</a>).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2 -->
+        <div role="tabpanel" id="p-myths" aria-labelledby="t-myths" hidden="until-found">
+          <div class="panel-inner">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+              <div>
+                <h3 style="font-size:18px;">8 Defensive Arguments Backed by Official Vendor Data</h3>
+                <p style="font-size:13.5px;color:var(--ink-soft);margin-top:4px;">Filter by topic and click any link to open the primary proof document.</p>
+              </div>
+              <div class="chip-row">
+                <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">All (8)</button>
+                <button type="button" class="chip-btn" data-filter="compliance" aria-pressed="false">Compliance (2)</button>
+                <button type="button" class="chip-btn" data-filter="phishing" aria-pressed="false">Phishing (2)</button>
+                <button type="button" class="chip-btn" data-filter="audit" aria-pressed="false">Audit Logs (2)</button>
+                <button type="button" class="chip-btn" data-filter="cjis" aria-pressed="false">Access &amp; CJIS (2)</button>
+              </div>
+            </div>
+            <div id="myths-grid" class="grid-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3 -->
+        <div role="tabpanel" id="p-clicks" aria-labelledby="t-clicks" hidden="until-found">
+          <div class="panel-inner">
+            <div>
+              <h3 style="font-size:18px;">Free vs. Paid Agreements &amp; Exact Click Through Locations</h3>
+              <p style="font-size:13.5px;color:var(--ink-soft);margin-top:4px;">Both free education suites (Google Fundamentals and Microsoft A1) carry the exact same legal privacy baseline and ISO/SOC 2 audits as their paid tiers.</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <h4 style="font-size:15px;">1. Google Click Through CDPA (Free &amp; Paid)</h4>
+                  <a href="https://knowledge.workspace.google.com/admin/compliance/optional-service-data-addendum-for-google-workspace-for-education" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:700;">Official Steps &rarr;</a>
+                </div>
+                <div class="callout-box">
+                  <div class="callout-step"><span class="callout-num">1</span> <span><strong>admin.google.com</strong> &gt; Account &gt; Account settings</span></div>
+                  <div class="callout-step"><span class="callout-num">2</span> <span>Click <strong>Legal and compliance</strong></span></div>
+                  <div class="callout-step"><span class="callout-num">3</span> <span>Open <strong>Security and Privacy Additional Terms</strong></span></div>
+                  <div class="callout-step"><span class="callout-num">4</span> <span>Click <strong>Review and Accept</strong> &gt; Click <strong>I Accept</strong></span></div>
+                </div>
+                <p style="font-size:12px;color:var(--ink-soft);"><strong>Free vs. Paid:</strong> Paid Standard/Plus adds bulk remediation, activity rules, and Classroom add ons. It does not change the FERPA, COPPA, ISO, or SOC 2 baseline.</p>
+              </div>
+
+              <div class="box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <h4 style="font-size:15px;">2. Google ISO &amp; SOC 2/3 Certificates</h4>
+                  <a href="https://cloud.google.com/security/compliance/compliance-reports-manager" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:700;">Open Portal &rarr;</a>
+                </div>
+                <div class="callout-box">
+                  <div class="callout-step"><span class="callout-num">1</span> <span>Sign in to <strong>Compliance Reports Manager</strong></span></div>
+                  <div class="callout-step"><span class="callout-num">2</span> <span>Download <strong>ISO/IEC 27001, 27017, 27018, 27701</strong></span></div>
+                  <div class="callout-step"><span class="callout-num">3</span> <span>Download quarterly <strong>AICPA SOC 2 Type II</strong> &amp; <strong>SOC 3</strong></span></div>
+                </div>
+                <p style="font-size:12px;color:var(--ink-soft);">Covers Google Workspace for Education Fundamentals Core Services (Docs, Drive, Forms, Classroom).</p>
+              </div>
+
+              <div class="box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <h4 style="font-size:15px;">3. Microsoft Free A1 vs. Paid A3 / A5 Parity</h4>
+                  <a href="https://servicetrust.microsoft.com/" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:700;">Open STP &rarr;</a>
+                </div>
+                <div class="callout-box">
+                  <div class="callout-step"><span class="callout-num">1</span> <span>Online <strong>Products &amp; Services DPA</strong> (Volume Licensing)</span></div>
+                  <div class="callout-step"><span class="callout-num">2</span> <span>FERPA School Official designation (34 CFR 99.33(a))</span></div>
+                  <div class="callout-step"><span class="callout-num">3</span> <span><strong>Service Trust Portal</strong> for ISO 27001/27018 &amp; SOC 2</span></div>
+                </div>
+                <p style="font-size:12px;color:var(--ink-soft);"><strong>Free vs. Paid:</strong> Paid A3/A5 adds desktop Office apps, Defender Plan 2, and Customer Lockbox. Neither commercial education suite is CJIS compliant without GCC.</p>
+              </div>
+
+              <div class="box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <h4 style="font-size:15px;">4. Internal Logs vs. External Phishing Report</h4>
+                  <a href="https://support.google.com/docs/answer/2463296?hl=en" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:700;">Report Abuse &rarr;</a>
+                </div>
+                <div class="callout-box">
+                  <div class="callout-step"><span class="callout-num">1</span> <span><strong>Internal Forms:</strong> Admin &gt; Reporting &gt; Audit and investigation &gt; Drive log events</span></div>
+                  <div class="callout-step"><span class="callout-num">2</span> <span><strong>External Phishing Form:</strong> Bottom of form &gt; <strong>Report Abuse</strong> (or Help &gt; Report) &gt; Phishing</span></div>
+                </div>
+                <p style="font-size:12px;color:var(--ink-soft);">Block the specific malicious URL in Defender and your web content filter immediately.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4 -->
+        <div role="tabpanel" id="p-cia" aria-labelledby="t-cia" hidden="until-found">
+          <div class="panel-inner">
+            <div>
+              <h3 style="font-size:18px;">Confidentiality, Integrity, Availability &amp; Cyber Awareness</h3>
+              <p style="font-size:13.5px;color:var(--ink-soft);margin-top:4px;">Proactively limit the attack surface without interrupting business continuity or learning continuity.</p>
+            </div>
+
+            <div class="grid-3">
+              <div class="box">
+                <p class="eyebrow">Confidentiality</p>
+                <h4 style="font-size:15px;">Protect Sensitive Data</h4>
+                <p style="font-size:12.5px;color:var(--ink-soft);">MFA, verified FERPA/ISO DPAs, Defender Safe Links, and Exchange Online RegEx rules protect student and staff records.</p>
+              </div>
+              <div class="box">
+                <p class="eyebrow" style="color:var(--link);">Integrity</p>
+                <h4 style="font-size:15px;">Keep Systems Trustworthy</h4>
+                <p style="font-size:12.5px;color:var(--ink-soft);">DMARC enforcement, Zero Hour Auto Purge, audit logging, and Edge/Chrome password alerts stop spoofing and credential theft.</p>
+              </div>
+              <div class="box">
+                <p class="eyebrow" style="color:var(--green);">Availability</p>
+                <h4 style="font-size:15px;">Protect Learning Continuity</h4>
+                <p style="font-size:12.5px;color:var(--ink-soft);">NIST defines Availability as timely, reliable access to information. Disconnecting Google destroys Availability with zero security gain.</p>
+              </div>
+            </div>
+
+            <div class="dark-panel">
+              <p class="hero-eyebrow">Official CISA &amp; NIST Statements: Awareness Beats Shutting Tools Off</p>
+              <div class="grid-3">
+                <div class="dark-card">
+                  <p style="font-weight:700;color:var(--amber);">CISA K12 Cybersecurity</p>
+                  <p style="color:#cbdcf0;">"CISA is placing a focus on working with the K12 education sector to help raise awareness and understanding of the risks as well as to change behaviors that put us at risk of phishing and other online attacks."</p>
+                  <a href="https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity" target="_blank" rel="noopener noreferrer" style="color:var(--sky);font-weight:700;">Read CISA K12 &rarr;</a>
+                </div>
+                <div class="dark-card">
+                  <p style="font-weight:700;color:var(--amber);">CISA K12 Online Toolkit</p>
+                  <p style="color:#cbdcf0;">"All personnel at every K12 organization should be formally trained to understand the organization's commitment to security, what tasks they need to perform (like enabling MFA, updating their software and avoiding clicking on suspicious links that could be phishing attacks), and how to escalate suspicious activity."</p>
+                  <a href="https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity/online-toolkit-partnering-safeguard-k-12-organizations-cybsecurity-threats" target="_blank" rel="noopener noreferrer" style="color:var(--sky);font-weight:700;">Read CISA Toolkit &rarr;</a>
+                </div>
+                <div class="dark-card">
+                  <p style="font-weight:700;color:var(--amber);">NIST FIPS 199 &amp; SP 800-50 Rev. 1</p>
+                  <p style="color:#cbdcf0;">NIST defines information security around confidentiality, integrity, and availability (timely and reliable access), and establishes continuous Cybersecurity and Privacy Learning Programs as a core organizational defense.</p>
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <a href="https://csrc.nist.gov/glossary/term/information_security" target="_blank" rel="noopener noreferrer" style="color:var(--sky);font-weight:700;">NIST Glossary &rarr;</a>
+                    <a href="https://csrc.nist.gov/pubs/sp/800/50/r1/final" target="_blank" rel="noopener noreferrer" style="color:var(--sky);font-weight:700;">SP 800-50r1 &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5 -->
+        <div role="tabpanel" id="p-playbook" aria-labelledby="t-playbook" hidden="until-found">
+          <div class="panel-inner">
+            <div>
+              <h3 style="font-size:18px;">Copy Ready Exchange Online RegEx Rules &amp; All 26 Verified Sources</h3>
+              <p style="font-size:13.5px;color:var(--ink-soft);margin-top:4px;">Deploy in Audit Mode for 7 days first, add trusted partner exceptions, then switch to Enforce.</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <p style="font-weight:700;font-size:13px;">Rule 1: Quarantine External Form + Credential Lures</p>
+                  <button type="button" class="copy-btn" data-copy="code-r1">Copy</button>
+                </div>
+                <pre id="code-r1">New-TransportRule -Name "Quarantine External Google Form Lures" `
+  -FromScope NotInOrganization `
+  -SubjectOrBodyMatchesPatterns "docs\.google\.com/forms|forms\.gle" `
+  -SubjectOrBodyContainsWords "password","payroll","direct deposit","verify account","suspended","reauthenticate","w2" `
+  -Quarantine $true -Mode Audit</pre>
+              </div>
+              <div class="box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <p style="font-weight:700;font-size:13px;">Rule 2: Caution Banner on Other External Forms</p>
+                  <button type="button" class="copy-btn" data-copy="code-r2">Copy</button>
+                </div>
+                <pre id="code-r2">New-TransportRule -Name "External Google Form Caution Banner" `
+  -FromScope NotInOrganization `
+  -SubjectOrBodyMatchesPatterns "docs\.google\.com/forms|forms\.gle" `
+  -ApplyHtmlDisclaimerLocation Prepend `
+  -ApplyHtmlDisclaimerText "&lt;div style='background:#fff3cd;border-left:4px solid #8a5d00;padding:10px;font-family:sans-serif;font-size:13px;'&gt;&lt;strong&gt;External Google Form Caution:&lt;/strong&gt; Never enter your district password, MFA code, or payroll details into an external form.&lt;/div&gt;" `
+  -ApplyHtmlDisclaimerFallbackAction Wrap -Mode Audit</pre>
+              </div>
+            </div>
+
+            <div>
+              <p class="eyebrow" style="margin-bottom:10px;">Complete Verified Primary Sources Directory (26 Official Links)</p>
+              <div id="all-sources" class="grid-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Independent K12 Cybersecurity &amp; Compliance Reference. Every claim links directly to official Google, Microsoft, CISA, NIST, or research documentation.</p>
+      <a href="https://docs.google.com/presentation/d/151cXzRe5VGL-7pMvr_aotu0Gg9M2653SqlTdZCiMYPM/edit" target="_blank" rel="noopener noreferrer" style="font-weight:700;">Open 14 Slide Presentation &rarr;</a>
+    </footer>
+  </main>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    function activateTab(target, focus = false) {
+      tabs.forEach((tab, i) => {
+        const sel = tab === target;
+        tab.setAttribute('aria-selected', String(sel));
+        tab.tabIndex = sel ? 0 : -1;
+        if (sel) { panels[i].removeAttribute('hidden'); panels[i].tabIndex = 0; }
+        else { panels[i].hidden = 'until-found'; panels[i].removeAttribute('tabindex'); }
+      });
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (focus) target.focus();
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => activateTab(t));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activateTab(tabs[(i + 1) % tabs.length], true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); activateTab(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+      });
+    });
+    panels.forEach((p, i) => p.addEventListener('beforematch', () => activateTab(tabs[i])));
+
+    const myths = [
+      { cat: "compliance", tag: "Compliance & Certifications", myth: "Free Google Workspace for Education Fundamentals is not compliant or certified for K12.", fact: "Fundamentals carries the exact same Education Terms, CDPA, FERPA, COPPA, zero ads in Core Services, ISO 27001/27017/27018/27701, and SOC 2/3 audits as paid Education Plus.", links: [{ label: "Education Terms", url: "https://workspace.google.com/terms/education_terms/" }, { label: "ISO 27001", url: "https://cloud.google.com/security/compliance/iso-27001" }, { label: "SOC 2", url: "https://cloud.google.com/security/compliance/soc-2" }] },
+      { cat: "compliance", tag: "Legal Parity", myth: "Google lacks a valid DPA unless you negotiate a wet ink contract, unlike Microsoft.", fact: "Both suites use legally binding online DPAs. Google Super Admins click I Accept inside Admin Console (Legal and compliance); Microsoft incorporates its online DPA through Volume Licensing.", links: [{ label: "Google Click Through Steps", url: "https://knowledge.workspace.google.com/admin/compliance/optional-service-data-addendum-for-google-workspace-for-education" }, { label: "Microsoft FERPA & DPA", url: "https://learn.microsoft.com/en-us/compliance/regulatory/offering-ferpa" }] },
+      { cat: "phishing", tag: "Phishing Architecture", myth: "Disconnecting Google Workspace will stop phishing Google Forms from reaching Outlook.", fact: "External attackers use personal Gmail accounts and email links into Exchange Online. Disconnecting your Google tenant stops 0% of external links. Report abuse via Help > Report Abuse on the form.", links: [{ label: "Google Report Abuse", url: "https://support.google.com/docs/answer/2463296?hl=en" }, { label: "Defender Protection Stack", url: "https://learn.microsoft.com/en-us/defender-office-365/protection-stack-microsoft-defender-for-office365" }] },
+      { cat: "phishing", tag: "Outlook & Exchange RegEx", myth: "You must blanket block Google Forms to protect staff from credential harvesting emails.", fact: "Exchange Online Mail Flow Rules support RegEx to quarantine external form links paired with password/payroll lures and add caution banners without breaking legitimate forms.", links: [{ label: "Exchange Online RegEx Docs", url: "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/regular-expressions-usage-transport-rules" }] },
+      { cat: "audit", tag: "Fundamentals Audit Logs", myth: "Education Fundamentals has no audit tools to search Google Forms without paying for Plus.", fact: "Fundamentals includes Audit and Investigation Drive log events (create, view, edit, share, external visibility) and Alert Center. Gmail investigation tools add little value when mail is on Outlook.", links: [{ label: "Compare Education Editions", url: "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-education-editions" }, { label: "Drive Log Events", url: "https://knowledge.workspace.google.com/admin/reports/drive-log-events" }] },
+      { cat: "audit", tag: "Internal vs. External Scope", myth: "Upgrading Google lets IT inspect external phishing forms emailed to staff.", fact: "Drive audit logs track internal district forms (ownership, opens, shares, not anonymous answer contents). No Google tier can inspect an external attacker's personal Google Form.", links: [{ label: "Drive Log Events Scope", url: "https://knowledge.workspace.google.com/admin/reports/drive-log-events" }] },
+      { cat: "cjis", tag: "Vendor Employee Access", myth: "Google employees can freely read all documents while Microsoft's agreement prevents access.", fact: "Both enforce audited Zero Standing Access under ISO 27001/27018 and SOC 2 Type II. Both offer optional customer approval add ons: Microsoft Purview Customer Lockbox and Google Access Approval.", links: [{ label: "Microsoft Zero Standing Access", url: "https://learn.microsoft.com/en-us/compliance/assurance/assurance-microsoft-365-service-engineer-access-control" }, { label: "Google Access Transparency", url: "https://cloud.google.com/security/products/access-transparency" }] },
+      { cat: "cjis", tag: "CJIS Reality", myth: "Standard Microsoft 365 Education is CJIS compliant while Google Workspace is not.", fact: "CJIS applies only to law enforcement CJI (NCIC, NICS, III, GCIC / FBI CHRI), not K12 FERPA records. Neither standard education suite is CJIS compliant without dedicated government/CJIS add ons.", links: [{ label: "Microsoft CJIS Offering", url: "https://learn.microsoft.com/en-us/compliance/regulatory/offering-cjis" }, { label: "Google CJIS Compliance", url: "https://cloud.google.com/security/compliance/cjis" }] }
+    ];
+    const grid = document.getElementById('myths-grid');
+    function renderMyths(filter) {
+      const list = filter === 'all' ? myths : myths.filter(m => m.cat === filter);
+      grid.innerHTML = list.map(m => `
+        <article class="box" style="justify-content:space-between;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <p class="eyebrow" style="color:var(--ink-soft);">${m.tag}</p>
+            <div class="myth-pill"><span class="badge red">Myth</span><p style="font-weight:700;">${m.myth}</p></div>
+            <div class="fact-pill"><span class="badge green">Verified Fact</span><p>${m.fact}</p></div>
+          </div>
+          <div class="links-row">
+            ${m.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} &rarr;</a>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+    document.querySelectorAll('.chip-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.chip-btn').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      renderMyths(b.dataset.filter);
+    }));
+    renderMyths('all');
+
+    const sources = [
+      ["Google Legal", "Google Workspace for Education Terms of Service", "https://workspace.google.com/terms/education_terms/"],
+      ["Google Legal", "Google Cloud Data Processing Addendum (CDPA)", "https://cloud.google.com/terms/data-processing-addendum"],
+      ["Google Legal", "Google Workspace for Education Privacy Notice", "https://workspace.google.com/terms/education_privacy/"],
+      ["Google Legal", "Admin Console Click Through: Opt In to CDPA", "https://knowledge.workspace.google.com/admin/compliance/privacy-compliance-and-records-for-google-workspace-and-cloud-identity"],
+      ["Google Legal", "Admin Console Click Through: Service Data Addendum", "https://knowledge.workspace.google.com/admin/compliance/optional-service-data-addendum-for-google-workspace-for-education"],
+      ["Google Audits", "Google Compliance Reports Manager", "https://cloud.google.com/security/compliance/compliance-reports-manager"],
+      ["Google Audits", "Google ISO/IEC 27001 Certification", "https://cloud.google.com/security/compliance/iso-27001"],
+      ["Google Audits", "Google AICPA SOC 2 Compliance", "https://cloud.google.com/security/compliance/soc-2"],
+      ["Google Audits", "Google AICPA SOC 3 Public Compliance", "https://cloud.google.com/security/compliance/soc-3"],
+      ["Google Audits", "Google Compliance Offerings (27017, 27018, 27701)", "https://cloud.google.com/security/compliance/offerings"],
+      ["Google Access & CJIS", "Google Workspace Security Whitepaper: Data Access", "https://workspace.google.com/learn-more/security/security-whitepaper/page-7/"],
+      ["Google Access & CJIS", "Google Access Transparency & Access Approval", "https://cloud.google.com/security/products/access-transparency"],
+      ["Google Access & CJIS", "Google CJIS Compliance (Assured Workloads)", "https://cloud.google.com/security/compliance/cjis"],
+      ["Google Logs & Abuse", "Compare Google Workspace for Education Editions", "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-education-editions"],
+      ["Google Logs & Abuse", "Google Drive Log Events (Audit & Investigation)", "https://knowledge.workspace.google.com/admin/reports/drive-log-events"],
+      ["Google Logs & Abuse", "Report a Violation / Phishing Google Form", "https://support.google.com/docs/answer/2463296?hl=en"],
+      ["Microsoft Parity", "Microsoft FERPA Compliance & Online DPA", "https://learn.microsoft.com/en-us/compliance/regulatory/offering-ferpa"],
+      ["Microsoft Parity", "Microsoft Service Trust Portal (ISO & SOC 2)", "https://servicetrust.microsoft.com/"],
+      ["Microsoft Parity", "Microsoft 365 Zero Standing Access & Lockbox", "https://learn.microsoft.com/en-us/compliance/assurance/assurance-microsoft-365-service-engineer-access-control"],
+      ["Microsoft Parity", "Microsoft CJIS Security Policy (GCC / GCC High)", "https://learn.microsoft.com/en-us/compliance/regulatory/offering-cjis"],
+      ["Microsoft Defense", "Microsoft Defender for Office 365 Protection Stack", "https://learn.microsoft.com/en-us/defender-office-365/protection-stack-microsoft-defender-for-office365"],
+      ["Microsoft Defense", "Exchange Online RegEx in Mail Flow Rules", "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/regular-expressions-usage-transport-rules"],
+      ["CISA & NIST", "CISA Cybersecurity for K12 Education", "https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity"],
+      ["CISA & NIST", "NIST Information Security & CIA Triad Glossary", "https://csrc.nist.gov/glossary/term/information_security"],
+      ["National Data", "EdWeek / ManagedMethods K12 Cloud Security Survey (41% Dual)", "https://get.managedmethods.com/k12-cloud-security-report-2021-22"],
+      ["National Data", "Google Workspace vs. Microsoft 365 Business Market Share (2026)", "https://www.suitebriar.com/blog/google-workspace-vs-microsoft-365-market-share"]
+    ];
+    document.getElementById('all-sources').innerHTML = sources.map(([cat, title, url]) => `
+      <div class="source-row">
+        <div class="source-meta">
+          <p class="source-cat">${cat}</p>
+          <a href="${url}" target="_blank" rel="noopener noreferrer" class="source-link">${title}</a>
+        </div>
+        <button type="button" class="copy-url" data-url="${url}">Copy</button>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).textContent); btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1400); } catch {}
+    }));
+    document.querySelectorAll('.copy-url').forEach(btn => btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.url); btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1400); } catch {}
+    }));
+  </script>
+</body>
+</html>
